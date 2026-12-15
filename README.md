@@ -7,6 +7,8 @@ A minimalist, zero-config **OpenCode Go** quota status ring and **Usage** popove
 
 It mounts a subtle circular status ring right next to the composer's permission/review button (`conversation.input.left`), naturally flowing with the button's width and never overlapping the model selector. Click the ring to inspect your remaining **Weekly**, **5-hour**, and **Monthly** limits with live reset countdowns.
 
+![dsh-opencode-go-status preview](https://raw.githubusercontent.com/noire113-dev/dsh-opencode-go-status/main/assets/preview.jpg)
+
 ## Features
 
 - **Compact composer ring**: A clean `16px` muted status ring in `conversation.input.left` that flows inline next to the mode/review control without colliding with long labels or the model picker.
