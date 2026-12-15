@@ -1,0 +1,57 @@
+{
+  "name": "dsh-opencode-go-status",
+  "version": "1.0.0",
+  "description": "Minimalist status ring and Usage popover for OpenCode Go subscription limits (5h, weekly, monthly) in DeepSeek Harness composer.",
+  "type": "module",
+  "license": "MIT",
+  "author": "noire113-dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noire113-dev/dsh-opencode-go-status.git"
+  },
+  "homepage": "https://github.com/noire113-dev/dsh-opencode-go-status#readme",
+  "bugs": {
+    "url": "https://github.com/noire113-dev/dsh-opencode-go-status/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis",
+    "opencode",
+    "opencode-go",
+    "opencode-console",
+    "quota",
+    "usage",
+    "limit",
+    "status",
+    "ring",
+    "balance"
+  ],
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ]
+    }
+  }
+}
