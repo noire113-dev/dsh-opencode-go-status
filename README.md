@@ -49,17 +49,32 @@ No extra setup is required if you already signed in to OpenCode. The host plugin
 3. `~/.local/share/opencode/auth.json` (`opencode-go`, `opencode`, or `opencode-zen`)
 4. DSH credentials / `~/.dsh/.env`: `OPENCODE_GO_API_KEY` or `OPENCODE_API_KEY`
 
-## Tip: Reasoning Effort & Thinking Compat (`@opencode/console`)
+## Important: Reasoning Effort & Thinking Compatibility (`@opencode/console`)
 
-If you connect OpenCode Go to DeepSeek Harness via `@opencode/console`, upstream builds currently omit per-model `reasoningEfforts` (effort picker) and `compat` flags (`allowEmptySignature`, `forceAdaptiveThinking`) until [anomalyco/opencode-console-cli#30](https://github.com/anomalyco/opencode-console-cli/pull/30) is merged.
+> [!IMPORTANT]
+> **Strongly recommended for `@opencode/console` users:** Without [anomalyco/opencode-console-cli#30](https://github.com/anomalyco/opencode-console-cli/pull/30), DeepSeek Harness routes omit per-model `reasoningEfforts` and `compat` flags (`allowEmptySignature`, `forceAdaptiveThinking`), causing replayed `thinking` blocks to be rewritten as plain text, disabling the effort picker (`low`/`high`/`max`), and significantly degrading multi-turn coding accuracy, speed, and token efficiency.
 
-To apply the fix now, build from the PR branch and run setup/sync with auto-update disabled:
+### Measured Benchmark Impact (`opencode-go` in DSH)
+
+| Metric | `dsh` Before Fix | `dsh` After Fix (PR #30) | `opencode` CLI (Baseline) |
+| --- | --- | --- | --- |
+| **Wire / Thinking Handling** | Anthropic fallback + thinking text pollution | Native (`reasoning_content` / valid compat) | Native (`reasoning_content`) |
+| **Reasoning Effort (`low`/`high`/`max`)** | Unavailable (locked to default) | **Supported (`high`)** | Supported (`--variant high`) |
+| **Total Score (94 pts)** | 70 / 94 (74.5%) ❌ | **94 / 94 (100%) ✅** | 94 / 94 (100%) ✅ |
+| **API Output Speed (T4)** | 124.6 / 86.1 tok/s | **150.4 / 105.8 tok/s (+22%)** | Same native path |
+| **Initial System Prompt** | ~7.5k tokens | **~7.5k tokens (lean)** | ~12.4k tokens (+4.9k heavier) |
+| **T1 Single-turn Reasoning (3×2)** | 6/6 · 47.9s | 6/6 · 57.4s | 6/6 · 53.1s |
+| **T2 5-file Bugfix (24×2)** | 24/48 · 165.2s · 60.5% cache | **48/48 · 61.4s · 77.5% cache** | 48/48 · 54.2s · 81.5% cache |
+| **T3 Feature Impl `TxStore` (20×2)** | 40/40 · 239.7s · 81.8% cache | **40/40 · 208.0s · 87.3% cache** | 40/40 · 207.5s · 84.0% cache |
+| **T3 Avg Billed In / Out** | 42.8k / 26.8k (heavy waste) | **33.2k / 19.2k (lowest)** | 35.5k / 19.8k |
+
+### How to Apply (Until PR #30 Is Merged)
 
 ```bash
 git clone --branch fix/dsh-reasoning-compat --single-branch https://github.com/noire113-dev/opencode-console-cli.git
 cd opencode-console-cli && bun install && bun run build
 
-# First-time setup (or use `sync --refresh-agents` if already connected)
+# First-time setup (or run `sync --refresh-agents` if already connected)
 OPENCODE_CONSOLE_AUTO_UPDATE=off node dist/npm/index.js setup deepseek-harness --go
 ```
 
