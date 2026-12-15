@@ -1,6 +1,6 @@
 {
   "name": "dsh-opencode-go-status",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Minimalist status ring and Usage popover for OpenCode Go subscription limits (5h, weekly, monthly) in DeepSeek Harness composer.",
   "type": "module",
   "license": "MIT",
