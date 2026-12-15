@@ -49,6 +49,22 @@ No extra setup is required if you already signed in to OpenCode. The host plugin
 3. `~/.local/share/opencode/auth.json` (`opencode-go`, `opencode`, or `opencode-zen`)
 4. DSH credentials / `~/.dsh/.env`: `OPENCODE_GO_API_KEY` or `OPENCODE_API_KEY`
 
+## Tip: Reasoning Effort & Thinking Compat (`@opencode/console`)
+
+If you connect OpenCode Go to DeepSeek Harness via `@opencode/console`, upstream builds currently omit per-model `reasoningEfforts` (effort picker) and `compat` flags (`allowEmptySignature`, `forceAdaptiveThinking`) until [anomalyco/opencode-console-cli#30](https://github.com/anomalyco/opencode-console-cli/pull/30) is merged.
+
+To apply the fix now, build from the PR branch and run setup/sync with auto-update disabled:
+
+```bash
+git clone --branch fix/dsh-reasoning-compat --single-branch https://github.com/noire113-dev/opencode-console-cli.git
+cd opencode-console-cli && bun install && bun run build
+
+# First-time setup (or use `sync --refresh-agents` if already connected)
+OPENCODE_CONSOLE_AUTO_UPDATE=off node dist/npm/index.js setup deepseek-harness --go
+```
+
+Then restart DeepSeek Harness.
+
 ## Configuration (Optional)
 
 You can customize caching or timeout in your profile's `cordis.patch.yml`:
