@@ -14,8 +14,8 @@ It mounts a subtle circular status ring right next to the composer's permission/
 - **Compact composer ring**: A clean `16px` muted status ring in `conversation.input.left` that flows inline next to the mode/review control without colliding with long labels or the model picker.
 - **Click-to-open Usage popover**: Shows `5h limit`, `Weekly limit`, and `Monthly limit` with remaining percentages (`XX% left`), muted color-coded rings (green `>=50%`, amber `25–49%`, coral `<25%`), and reset countdowns (`Resets in Xd Yh`).
 - **Zero-config multi-source auth**: Automatically resolves your existing OpenCode credentials on the host side — works out of the box with **OpenCode Console OAuth (`@opencode/console`)**, **OpenCode CLI (`opencode auth login`)**, or **`OPENCODE_GO_API_KEY`**.
-- **Privacy-first**: Tokens never leave the DSH host process. The browser only receives percentages and reset timestamps over loopback-checked `/api/dsh-opencode-go-status/*` routes.
-- **DSH `0.3.x` ready**: Compatible with DeepSeek Harness `0.3.0-rc.2+` and `0.2.x` without modifying any model routes or agent tools.
+- **Privacy** — The host fetches usage with your OpenCode credentials. The browser receives usage data without the tokens.
+- **Remote access** — On DSH `0.3.x` and `0.4.0-rc.2`, the usage and refresh routes require an authenticated owner.
 
 ## Installation
 
@@ -81,6 +81,10 @@ OPENCODE_CONSOLE_AUTO_UPDATE=off node dist/npm/index.js setup deepseek-harness -
 Then restart DeepSeek Harness.
 
 ## Configuration (Optional)
+
+For Tailscale Serve on DSH `0.3.x` and `0.4.0-rc.2`, add the exact Serve hostname (for example, `desktop.example.ts.net`) to DSH's `connection.trustedHosts`. DSH checks the Host and Origin headers.
+
+The plugin's `allowedHosts` option applies only to legacy DSH `0.2.x` builds without connection admission. It accepts a list of hostnames or `host:port` entries in addition to loopback. If present, the HTTP or HTTPS Origin must match the request Host.
 
 You can customize caching or timeout in your profile's `cordis.patch.yml`:
 
